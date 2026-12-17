@@ -67,7 +67,13 @@ static void TestFormat() {
     Check(FormatTime(L"H:s", time).hasSeconds, L"seconds are found");
     Check(!FormatTime(L"HH:mm 's'", time).hasSeconds, L"quoted text is not seconds");
     Check(GetWeekday(time, false).size() >= 2, L"weekday has a name");
-    Check(Load({{L"clocks[1].timeZone", L"Nowhere"}}).clocks.size() == 3, L"unknown zones are skipped");
+    Check(HasDayOfMonth(L"d MMMM") && HasDayOfMonth(L"'on' dd MMM"), L"day of the month is found");
+    Check(!HasDayOfMonth(L"dddd MMMM yyyy") && !HasDayOfMonth(L"'d' MMMM"), L"weekday and text are not a day");
+    g_settings = Load({{L"clocks[1].timeZone", L"Nowhere"}});
+    auto clocks = GetDisplayState().clocks;
+    Check(clocks.size() == 4 && clocks[1].name == L"LON" && clocks[1].time == L"--:--" &&
+              clocks[0].time != L"--:--",
+          L"an unknown zone shows a placeholder");
     Check(Load({}).clocks.size() == 4, L"at most four clocks");
     Check(!ParseColor(L"#12345G") && ParseColor(L"#D71921")->R == 0xD7, L"colors");
 }
@@ -183,6 +189,33 @@ static int Run() {
         BitBlt(sheet, 0, row++ * kRow, kWidth, c.height, shot, 0, 0, SRCCOPY);
         DeleteDC(shot);
         DeleteObject(bitmap);
+
+        // Settings that change while there is no taskbar wait for the clocks to start.
+        unsigned generation = g_settingsGeneration;
+        Load({{L"clocks[0].name", L"NEW"}, {L"position", settings.atRight ? L"left" : L"right"}});
+        Wh_ModSettingsChanged();
+        Check(g_settingsGeneration == generation, L"the settings are not applied on the wrong thread");
+        StartClockUi();
+        Check(g_settingsGeneration == generation + 1 && g_settings.clocks[0].name == L"NEW",
+              L"waiting settings are applied");
+        Pump(100);
+        clocks = span(instance.root);
+        anchor = span(instance.anchor);
+        Check(g_settings.atRight ? clocks.first >= anchor.second : clocks.second <= anchor.first,
+              L"the clocks moved to the other side");
+
+        // The clocks follow the color of the taskbar clock at once.
+        g_startupScansLeft = 0;
+        OnTimerTick();
+        winrt::Windows::UI::Color green{0xFF, 0x00, 0x80, 0x00};
+        FindChildByName(content, L"TimeInnerTextBlock", 9)
+            .as<Controls::TextBlock>()
+            .Foreground(Media::SolidColorBrush(green));
+        Pump(200);
+        Check(instance.timeTexts[0].Foreground().as<Media::SolidColorBrush>().Color() == green,
+              L"the color follows the taskbar clock");
+        g_timer.Stop();
+        g_timer = nullptr;
 
         auto button = instance.anchor;
         auto tray = instance.tray;
