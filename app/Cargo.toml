@@ -1,5 +1,5 @@
 [package]
-name = "timy"
+name = "tiny"
 description = "Clocks for other time zones on the Windows taskbar"
 version.workspace = true
 edition.workspace = true
@@ -7,7 +7,7 @@ license.workspace = true
 repository.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-timy-core = { path = "../core" }
+tiny-core = { path = "../core" }
 windows-sys = { version = "0.101", features = [
   "Win32_Foundation",
   "Win32_Globalization",

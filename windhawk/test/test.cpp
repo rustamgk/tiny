@@ -1,8 +1,8 @@
 // Runs the mod's own code in a made-up taskbar, outside of Explorer: checks it, and draws a range of
 // settings into one picture. See README.md in this folder.
 
-#define WH_MOD_ID L"timy-world-clocks"
-#include "../timy-world-clocks.wh.cpp"
+#define WH_MOD_ID L"tiny-world-clocks"
+#include "../tiny-world-clocks.wh.cpp"
 
 #include <windows.ui.xaml.hosting.desktopwindowxamlsource.h>
 #include <winrt/Windows.UI.Xaml.Hosting.h>
@@ -108,7 +108,7 @@ static int Run() {
 
     WNDCLASS wc{};
     wc.lpfnWndProc = DefWindowProc;
-    wc.lpszClassName = L"TimyModTest";
+    wc.lpszClassName = L"TinyModTest";
     RegisterClass(&wc);
     HWND window = CreateWindowEx(WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, wc.lpszClassName, L"", WS_POPUP, 0, 0,
                                  kWidth, 48, nullptr, nullptr, nullptr, nullptr);

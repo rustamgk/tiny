@@ -7,9 +7,9 @@
 use std::cell::{Cell, RefCell};
 use std::ptr::{null, null_mut};
 
-use timy_core::config::Config;
-use timy_core::format::{Names, format, shows_seconds};
-use timy_core::layout::{Bar, Metrics, Widths, arrange, strip_x};
+use tiny_core::config::Config;
+use tiny_core::format::{Names, format, shows_seconds};
+use tiny_core::layout::{Bar, Metrics, Widths, arrange, strip_x};
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::Graphics::Gdi::*;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -23,7 +23,7 @@ use crate::controller::{self, TIMER_MOVED, TIMER_TICK};
 use crate::win::{narrow, reg_dword, wide};
 use crate::zones::{self, Zone};
 
-const CLASS: windows_sys::core::PCWSTR = w!("TimyStrip");
+const CLASS: windows_sys::core::PCWSTR = w!("TinyStrip");
 const UNKNOWN_TIME: &str = "--:--";
 
 thread_local! {
@@ -197,7 +197,7 @@ impl Strip {
             self.window = CreateWindowExW(
                 WS_EX_LAYERED | WS_EX_NOACTIVATE,
                 CLASS,
-                w!("Timy"),
+                w!("Tiny"),
                 WS_CHILD,
                 0,
                 0,

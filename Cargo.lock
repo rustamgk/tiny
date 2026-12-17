@@ -152,16 +152,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "timy"
+name = "tiny"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
- "timy-core",
+ "tiny-core",
  "windows-sys 0.101.0",
 ]
 
 [[package]]
-name = "timy-core"
+name = "tiny-core"
 version = "0.1.0"
 
 [[package]]

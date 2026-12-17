@@ -3,8 +3,8 @@
 use std::cell::{Cell, RefCell};
 use std::ptr::{null, null_mut};
 
-use timy_core::config::{Clock, Config, FONT_SIZES, MAX_CLOCKS, MAX_FORMAT_CHARS, MAX_NAME_CHARS, Position};
-use timy_core::format::format;
+use tiny_core::config::{Clock, Config, FONT_SIZES, MAX_CLOCKS, MAX_FORMAT_CHARS, MAX_NAME_CHARS, Position};
+use tiny_core::format::format;
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::Graphics::Gdi::*;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -19,7 +19,7 @@ use crate::win::{narrow, wide};
 use crate::zones::{self, Choice, Zone};
 use crate::{store, strip};
 
-const CLASS: PCWSTR = w!("TimySettings");
+const CLASS: PCWSTR = w!("TinySettings");
 const STYLE: WINDOW_STYLE = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN;
 const EX_STYLE: WINDOW_EX_STYLE = WS_EX_CONTROLPARENT;
 const WIDTH: i32 = 472;
@@ -112,7 +112,7 @@ unsafe fn create() {
         let window = CreateWindowExW(
             EX_STYLE,
             CLASS,
-            w!("Timy settings"),
+            w!("Tiny settings"),
             STYLE,
             CW_USEDEFAULT,
             CW_USEDEFAULT,
@@ -341,7 +341,7 @@ unsafe fn apply(window: HWND) -> bool {
         });
         if let Err(error) = &saved {
             let message = wide(&format!("The settings could not be saved.\n\n{error}"));
-            MessageBoxW(window, message.as_ptr(), w!("Timy"), MB_OK | MB_ICONERROR);
+            MessageBoxW(window, message.as_ptr(), w!("Tiny"), MB_OK | MB_ICONERROR);
         }
         saved.is_ok()
     }

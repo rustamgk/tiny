@@ -1,6 +1,6 @@
 name: Release
 
-# A pushed tag such as v0.1.0 publishes timy.exe as a GitHub release. The tag has to match the version in
+# A pushed tag such as v0.1.0 publishes tiny.exe as a GitHub release. The tag has to match the version in
 # the root Cargo.toml.
 on:
   push:
@@ -31,8 +31,8 @@ jobs:
         run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - run: cargo build --release -p timy
+      - run: cargo build --release -p tiny
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" target/release/timy.exe --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" target/release/tiny.exe --generate-notes

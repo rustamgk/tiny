@@ -1,13 +1,13 @@
-# Timy World Clocks for Windhawk
+# Tiny World Clocks for Windhawk
 
-The clocks of Timy as a [Windhawk](https://windhawk.net) mod, in the style of [Micrographics Taskbar Clock](https://windhawk.net/mods/micrographics-taskbar-clock). It works with or without that mod.
+The clocks of Tiny as a [Windhawk](https://windhawk.net) mod, in the style of [Micrographics Taskbar Clock](https://windhawk.net/mods/micrographics-taskbar-clock). It works with or without that mod.
 
-The mod runs inside Explorer, so the taskbar makes room for the clocks. `timy.exe` cannot do that, but it needs no Windhawk. Use one or the other.
+The mod runs inside Explorer, so the taskbar makes room for the clocks. `tiny.exe` cannot do that, but it needs no Windhawk. Use one or the other.
 
 ## Install
 
 1. In Windhawk, choose **Create a New Mod**.
-2. Replace the whole text in the editor with [timy-world-clocks.wh.cpp](timy-world-clocks.wh.cpp).
+2. Replace the whole text in the editor with [tiny-world-clocks.wh.cpp](tiny-world-clocks.wh.cpp).
 3. Choose **Compile Mod**, then **Exit Editing Mode**.
 4. Open the mod's **Settings** tab. Add clocks with **Add new item**.
 

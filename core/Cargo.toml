@@ -1,6 +1,6 @@
 [package]
-name = "timy-core"
-description = "Platform-independent logic of Timy: settings file, time format patterns, taskbar layout"
+name = "tiny-core"
+description = "Platform-independent logic of Tiny: settings file, time format patterns, taskbar layout"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

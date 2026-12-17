@@ -101,7 +101,7 @@ impl Config {
         };
         let background = if self.background { "yes" } else { "no" };
         let mut out = format!(
-            "; Timy settings. clock = <Windows time zone, empty for this PC> | <short name>\r\n\
+            "; Tiny settings. clock = <Windows time zone, empty for this PC> | <short name>\r\n\
              format = {}\r\nfont_size = {}\r\nposition = {position}\r\nbackground = {background}\r\n",
             self.format, self.font_size
         );

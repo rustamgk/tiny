@@ -1,4 +1,4 @@
-//! Adds the icon, the manifest and the version information to timy.exe.
+//! Adds the icon, the manifest and the version information to tiny.exe.
 
 use std::{env, fs, path::Path};
 
@@ -14,8 +14,8 @@ fn main() {
     let res = Path::new(&env::var("CARGO_MANIFEST_DIR").unwrap()).join("res");
     let res = res.display().to_string().replace('\\', "/");
     let script = format!(
-        r#"1 ICON "{res}/timy.ico"
-1 24 "{res}/timy.manifest"
+        r#"1 ICON "{res}/tiny.ico"
+1 24 "{res}/tiny.manifest"
 1 VERSIONINFO
 FILEVERSION {numbers},0
 PRODUCTVERSION {numbers},0
@@ -27,10 +27,10 @@ BEGIN
     BLOCK "040904b0"
     BEGIN
       VALUE "CompanyName", "Rustam Galimyanov"
-      VALUE "FileDescription", "Timy"
+      VALUE "FileDescription", "Tiny"
       VALUE "FileVersion", "{version}"
-      VALUE "OriginalFilename", "timy.exe"
-      VALUE "ProductName", "Timy"
+      VALUE "OriginalFilename", "tiny.exe"
+      VALUE "ProductName", "Tiny"
       VALUE "ProductVersion", "{version}"
     END
   END
@@ -41,7 +41,7 @@ BEGIN
 END
 "#
     );
-    let path = Path::new(&env::var("OUT_DIR").unwrap()).join("timy.rc");
+    let path = Path::new(&env::var("OUT_DIR").unwrap()).join("tiny.rc");
     fs::write(&path, script).unwrap();
     embed_resource::compile(&path, embed_resource::NONE).manifest_required().unwrap();
 }

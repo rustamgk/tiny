@@ -2,7 +2,7 @@
 
 use std::ptr::null;
 
-use timy_core::format::{Moment, Names};
+use tiny_core::format::{Moment, Names};
 use windows_sys::Win32::Foundation::SYSTEMTIME;
 use windows_sys::Win32::Globalization::*;
 use windows_sys::Win32::System::Registry::HKEY_LOCAL_MACHINE;

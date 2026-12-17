@@ -1,18 +1,18 @@
-//! The settings file `%APPDATA%\Timy\timy.ini`, and starting with Windows.
+//! The settings file `%APPDATA%\Tiny\tiny.ini`, and starting with Windows.
 
 use std::{env, fs, io, path::PathBuf};
 
-use timy_core::config::Config;
+use tiny_core::config::Config;
 use windows_sys::Win32::System::Registry::*;
 
 use crate::win::{reg_string, wide};
 
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const RUN_VALUE: &str = "Timy";
+const RUN_VALUE: &str = "Tiny";
 
 fn file() -> io::Result<PathBuf> {
     let base = env::var_os("APPDATA").ok_or_else(|| io::Error::other("APPDATA is not set"))?;
-    Ok(PathBuf::from(base).join("Timy").join("timy.ini"))
+    Ok(PathBuf::from(base).join("Tiny").join("tiny.ini"))
 }
 
 /// The saved settings, or `None` on the first start.

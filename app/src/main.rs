@@ -20,5 +20,5 @@ fn main() {
 
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("Timy runs on Windows only.");
+    eprintln!("Tiny runs on Windows only.");
 }

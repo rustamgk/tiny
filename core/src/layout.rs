@@ -1,4 +1,4 @@
-//! Where each text goes inside the strip that Timy draws on the taskbar. All values are pixels.
+//! Where each text goes inside the strip that Tiny draws on the taskbar. All values are pixels.
 
 use crate::config::Position;
 

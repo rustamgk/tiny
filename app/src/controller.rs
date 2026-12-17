@@ -16,7 +16,7 @@ use windows_sys::core::{PCWSTR, w};
 
 use crate::{settings, store, strip};
 
-const CLASS: PCWSTR = w!("TimyController");
+const CLASS: PCWSTR = w!("TinyController");
 
 pub const TIMER_TICK: usize = 1;
 pub const TIMER_MOVED: usize = 2;
@@ -42,7 +42,7 @@ pub fn run() {
     let quit = env::args().any(|arg| arg == "--quit");
     unsafe {
         // The mutex lives as long as the process. A second start talks to the first one and ends.
-        CreateMutexW(null(), 0, w!("Local\\TimySingleInstance"));
+        CreateMutexW(null(), 0, w!("Local\\TinySingleInstance"));
         let already_running = GetLastError() == ERROR_ALREADY_EXISTS;
         if already_running || quit {
             let running = FindWindowW(CLASS, null());
@@ -67,7 +67,7 @@ pub fn run() {
         // A normal hidden window: message-only windows do not get broadcasts.
         let none = null_mut();
         let window =
-            CreateWindowExW(0, CLASS, w!("Timy"), WS_POPUP, 0, 0, 0, 0, none, none, instance, null());
+            CreateWindowExW(0, CLASS, w!("Tiny"), WS_POPUP, 0, 0, 0, 0, none, none, instance, null());
         if window.is_null() {
             return;
         }
@@ -141,7 +141,7 @@ unsafe fn menu(window: HWND) {
     unsafe {
         let menu = CreatePopupMenu();
         AppendMenuW(menu, MF_STRING, MENU_SETTINGS as usize, w!("&Settings…"));
-        AppendMenuW(menu, MF_STRING, MENU_EXIT as usize, w!("E&xit Timy"));
+        AppendMenuW(menu, MF_STRING, MENU_EXIT as usize, w!("E&xit Tiny"));
         SetMenuDefaultItem(menu, MENU_SETTINGS as u32, 0);
         let mut cursor = POINT::default();
         GetCursorPos(&mut cursor);

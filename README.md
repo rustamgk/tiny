@@ -1,4 +1,4 @@
-# Timy
+# Tiny
 
 One to four clocks for other time zones on the Windows 11 taskbar. One small native program in Rust, without a runtime or a UI framework.
 
@@ -17,13 +17,13 @@ There is also a [Windhawk mod](windhawk/README.md) with pill badges and more fon
 
 ## Use
 
-Start `timy.exe`. The first start opens the settings.
+Start `tiny.exe`. The first start opens the settings.
 
 - **Double-click** the clocks to open the settings, or **right-click** them for Settings and Exit.
-- Starting `timy.exe` again also opens the settings. `timy.exe --quit` ends Timy.
-- To start Timy with Windows, put `timy.exe` in the folder where it will stay, then tick **Start with Windows**.
+- Starting `tiny.exe` again also opens the settings. `tiny.exe --quit` ends Tiny.
+- To start Tiny with Windows, put `tiny.exe` in the folder where it will stay, then tick **Start with Windows**.
 
-Settings are in `%APPDATA%\Timy\timy.ini`. To remove Timy, untick **Start with Windows**, exit, and delete `timy.exe` and that folder.
+Settings are in `%APPDATA%\Tiny\tiny.ini`. To remove Tiny, untick **Start with Windows**, exit, and delete `tiny.exe` and that folder.
 
 ### Time format
 
@@ -52,16 +52,16 @@ Windows 11 lets no program reserve space on the taskbar, so the clocks lie on to
 
 ## Cost
 
-Measured on Windows 11 with four clocks: 1 to 3 MB of private memory, and a few milliseconds of CPU time per minute. Timy wakes up once a minute, or once a second when the format shows seconds, and when the taskbar changes. With seconds it uses about 0.1 % of one CPU core.
+Measured on Windows 11 with four clocks: 1 to 3 MB of private memory, and a few milliseconds of CPU time per minute. Tiny wakes up once a minute, or once a second when the format shows seconds, and when the taskbar changes. With seconds it uses about 0.1 % of one CPU core.
 
 ## Develop
 
 On Windows, you need [Rust](https://rustup.rs) with the MSVC toolchain, and Visual Studio Build Tools with the "Desktop development with C++" workload.
 
 ```powershell
-cargo run -p timy
+cargo run -p tiny
 cargo test --workspace
-cargo build --release     # target\release\timy.exe
+cargo build --release     # target\release\tiny.exe
 ```
 
 ```text
@@ -73,7 +73,7 @@ app/src/zones.rs       time zones and day names from Windows
 app/src/store.rs       settings file and autostart
 ```
 
-On Linux or WSL, `cargo test -p timy-core` works. To build `timy.exe` there, put [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) on `PATH` and run:
+On Linux or WSL, `cargo test -p tiny-core` works. To build `tiny.exe` there, put [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) on `PATH` and run:
 
 ```sh
 rustup target add x86_64-pc-windows-gnullvm
@@ -83,7 +83,7 @@ CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER=x86_64-w64-mingw32-clang \
 
 ## Release
 
-Set `version` in the root `Cargo.toml`, then push a matching tag, such as `v0.1.0`. GitHub Actions tests, builds and publishes `timy.exe`. It is not code-signed, so Windows may show "Unknown publisher" on the first start.
+Set `version` in the root `Cargo.toml`, then push a matching tag, such as `v0.1.0`. GitHub Actions tests, builds and publishes `tiny.exe`. It is not code-signed, so Windows may show "Unknown publisher" on the first start.
 
 ## License
 
