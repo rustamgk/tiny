@@ -1,3 +1,7 @@
 /target
 .lh/
 *.log
+/windhawk/test/*.bmp
+/windhawk/test/*.exe
+/windhawk/test/*.o
+/windhawk/test/*.whl

@@ -13,6 +13,8 @@ One to four clocks for other time zones on the Windows 11 taskbar. One small nat
 - Follows the light or dark taskbar, its size, its DPI and auto-hide
 - Daylight saving rules come from Windows, so Windows Update keeps them current
 
+There is also a [Windhawk mod](windhawk/README.md) with pill badges and more font choices, for which the taskbar makes room.
+
 ## Use
 
 Start `timy.exe`. The first start opens the settings.
