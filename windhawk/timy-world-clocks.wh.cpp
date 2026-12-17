@@ -21,6 +21,8 @@ Windows 11. They match the look of
 [Micrographics Taskbar Clock](https://windhawk.net/mods/micrographics-taskbar-clock)
 and work with or without it.
 
+![The clocks with different fonts, colors and layouts](https://raw.githubusercontent.com/rustamgk/timy/main/windhawk/images/preview.png)
+
 * Every clock has its own time zone and an optional short name.
 * The time format is free, for example `HH:mm`, `h:mm tt` or `ddd HH:mm`.
 * Font family, size, weight, width and italics can be chosen.
@@ -294,7 +296,7 @@ Micrographics Taskbar Clock by SAM2WOW (MIT license).
 // Parts of this mod are based on Micrographics Taskbar Clock:
 //
 // MIT License
-// Copyright (c) SAM2WOW
+// Copyright (c) 2026 SAM2WOW
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -303,8 +305,8 @@ Micrographics Taskbar Clock by SAM2WOW (MIT license).
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
 //
-// The above copyright notice and this permission notice shall be included in all
-// copies or substantial portions of the Software.
+// The above copyright notice and this permission notice shall be included in
+// all copies or substantial portions of the Software.
 //
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -478,9 +480,9 @@ Settings LoadSettings() {
     s.fontSize = std::clamp(Wh_GetIntSetting(L"fontSize"), 6, 40);
 
     static constexpr std::pair<PCWSTR, uint16_t> kWeights[] = {
-        {L"thin", 100},     {L"extralight", 200}, {L"light", 300},
-        {L"semilight", 350}, {L"normal", 400},    {L"medium", 500},
-        {L"semibold", 600}, {L"bold", 700},       {L"extrabold", 800},
+        {L"thin", 100},      {L"extralight", 200}, {L"light", 300},
+        {L"semilight", 350}, {L"normal", 400},     {L"medium", 500},
+        {L"semibold", 600},  {L"bold", 700},       {L"extrabold", 800},
         {L"black", 900},
     };
     std::wstring weight = str(L"fontWeight");
@@ -603,7 +605,8 @@ FormattedTime FormatTime(std::wstring_view pattern, const SYSTEMTIME& time) {
                                          : number(time.wMonth, count);
                 break;
             case L'y':
-                result.text += number(count > 2 ? time.wYear : time.wYear % 100, 2);
+                result.text +=
+                    number(count > 2 ? time.wYear : time.wYear % 100, 2);
                 break;
             default:
                 result.text.append(count, c);
@@ -644,9 +647,9 @@ DisplayState GetDisplayState() {
         bool showWeekday = g_settings.weekday == WeekdayMode::Always ||
                            (g_settings.weekday == WeekdayMode::Different &&
                             time.wDay != here.wDay);
-        state.clocks.push_back(
-            {clock.name, showWeekday ? GetWeekday(time, false) : L"",
-             std::move(formatted.text)});
+        state.clocks.push_back({clock.name,
+                                showWeekday ? GetWeekday(time, false) : L"",
+                                std::move(formatted.text)});
     }
     return state;
 }
@@ -661,7 +664,7 @@ using CTaskBand_GetTaskbarHost_t = void*(WINAPI*)(void* pThis, void** result);
 CTaskBand_GetTaskbarHost_t CTaskBand_GetTaskbarHost_Original;
 
 using CSecondaryTaskBand_GetTaskbarHost_t = void*(WINAPI*)(void* pThis,
-                                                          void** result);
+                                                           void** result);
 CSecondaryTaskBand_GetTaskbarHost_t CSecondaryTaskBand_GetTaskbarHost_Original;
 
 // Only read as code bytes, never called.
@@ -704,9 +707,9 @@ HWND FindCurrentProcessTaskbarWnd() {
 
 XamlRoot GetTaskbarXamlRoot(HWND hTaskbarWnd, bool secondary) {
     HWND hTaskSwWnd =
-        secondary ? FindWindowEx(hTaskbarWnd, nullptr, L"WorkerW", nullptr)
-                  : reinterpret_cast<HWND>(
-                        GetProp(hTaskbarWnd, L"TaskbandHWND"));
+        secondary
+            ? FindWindowEx(hTaskbarWnd, nullptr, L"WorkerW", nullptr)
+            : reinterpret_cast<HWND>(GetProp(hTaskbarWnd, L"TaskbandHWND"));
     if (!hTaskSwWnd) {
         return nullptr;
     }
@@ -752,7 +755,8 @@ XamlRoot GetTaskbarXamlRoot(HWND hTaskbarWnd, bool secondary) {
     {
         // 48:83EC 28 | sub rsp,28
         // 48:83C1 48 | add rcx,48
-        const BYTE* b = static_cast<const BYTE*>(TaskbarHost_FrameHeight_Original);
+        const BYTE* b =
+            static_cast<const BYTE*>(TaskbarHost_FrameHeight_Original);
         if (IsReadableMemory(b, 8) && b[0] == 0x48 && b[1] == 0x83 &&
             b[2] == 0xEC && b[4] == 0x48 && b[5] == 0x83 && b[6] == 0xC1 &&
             b[7] <= 0x7F) {
@@ -931,9 +935,9 @@ Metrics GetFittingMetrics(double taskbarHeight, int rows) {
     // one row, and less for two.
     double available = taskbarHeight - (rows == 1 ? 10 : 4);
     double fontSize = g_settings.fontSize;
-    while (fontSize > 6 && GetMetrics(fontSize).pillHeight * rows +
-                                   kRowGap * (rows - 1) >
-                               available) {
+    while (fontSize > 6 &&
+           GetMetrics(fontSize).pillHeight * rows + kRowGap * (rows - 1) >
+               available) {
         fontSize -= 0.5;
     }
     return GetMetrics(fontSize);
@@ -1032,9 +1036,8 @@ Controls::StackPanel MakeClock(ClockInstance& instance,
     auto time = MakeText(context, clock.time, context.textBrush);
     instance.timeTexts.push_back(time);
 
-    auto face =
-        stacked ? MakeStack(Orientation::Vertical, kRowGap)
-                : MakeStack(Orientation::Horizontal, m.fontSize * 0.45);
+    auto face = stacked ? MakeStack(Orientation::Vertical, kRowGap)
+                        : MakeStack(Orientation::Horizontal, m.fontSize * 0.45);
     if (labels.Children().Size()) {
         if (stacked) {
             labels.Height(m.pillHeight);
@@ -1192,7 +1195,8 @@ void RestoreInstance(ClockInstance& instance) {
         RemoveChild(instance.tray, instance.root);
         if (instance.tray.try_as<Controls::Grid>()) {
             auto property = FrameworkElement::MarginProperty();
-            if (instance.anchorLocalMargin == DependencyProperty::UnsetValue()) {
+            if (instance.anchorLocalMargin ==
+                DependencyProperty::UnsetValue()) {
                 instance.anchor.ClearValue(property);
             } else {
                 instance.anchor.SetValue(property, instance.anchorLocalMargin);
@@ -1419,7 +1423,8 @@ bool RunFromWindowThread(HWND hWnd,
         WH_CALLWNDPROC,
         [](int nCode, WPARAM wParam, LPARAM lParam) -> LRESULT {
             if (nCode == HC_ACTION) {
-                const CWPSTRUCT* cwp = reinterpret_cast<const CWPSTRUCT*>(lParam);
+                const CWPSTRUCT* cwp =
+                    reinterpret_cast<const CWPSTRUCT*>(lParam);
                 if (cwp->message == runFromWindowThreadRegisteredMsg) {
                     auto* param =
                         reinterpret_cast<RUN_FROM_WINDOW_THREAD_PARAM*>(
@@ -1537,8 +1542,7 @@ void Wh_ModBeforeUninit() {
     g_unloading = true;
 
     if (HWND hTaskbarWnd = FindCurrentProcessTaskbarWnd()) {
-        RunFromWindowThread(
-            hTaskbarWnd, [](void*) { StopClockUi(); }, nullptr);
+        RunFromWindowThread(hTaskbarWnd, [](void*) { StopClockUi(); }, nullptr);
     }
 }
 
